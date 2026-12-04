@@ -1,0 +1,32 @@
+[정답률 %] 음색 / 잡음 / FFT / 자기상관 / YIN
+pure inf 100.0 90.2 100.0
+pure 20 100.0 91.2 100.0
+pure 10 100.0 93.1 95.1
+pure 0 100.0 67.6 31.4
+string inf 100.0 84.3 99.0
+string 20 100.0 82.4 99.0
+string 10 100.0 83.3 77.5
+string 0 100.0 67.6 38.2
+weak_fund inf 17.6 76.5 94.1
+weak_fund 20 18.6 78.4 95.1
+weak_fund 10 17.6 75.5 63.7
+weak_fund 0 17.6 64.7 28.4
+[틀린 종류 개수]
+FFT {'correct': 889, 'octave_up': 335}
+Autocorr {'correct': 974, 'octave_down': 125, 'other': 125}
+YIN {'correct': 940, 'octave_down': 78, 'other': 206}
+[맞힌 것의 오차 중앙값(센트), 잡음 없음]
+pure FFT 0.39 Autocorr 1.10 YIN 0.27
+string FFT 0.36 Autocorr 0.52 YIN 0.16
+weak_fund FFT 0.11 Autocorr 0.23 YIN 0.14
+[YIN 기준값별 정답률] 기준값 / 잡음없음 / 10dB / 0dB
+0.05 92.5 38.2 30.4
+0.1 97.1 76.8 30.4
+0.15 98.4 95.8 30.4
+0.2 99.7 98.4 30.4
+0.3 100.0 99.7 30.4
+0.5 100.0 99.7 51.3
+[시간 기울기 log-log, 1024~8192]
+FFT 0.72
+Autocorr 0.38
+YIN 0.62
