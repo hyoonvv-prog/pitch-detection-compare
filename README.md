@@ -3,7 +3,7 @@
 고급알고리즘 개인프로젝트. 기타 튜너 앱처럼 짧은 소리 조각에서 **몇 Hz 음인지** 찾는
 세 가지 방식을 같은 조건에서 돌려 **정답률, 오차, 실행 시간**을 비교한다.
 
-- 보고서: [`report/REPORT.md`](report/REPORT.md) (제출본은 PDF)
+- 보고서는 PDF로 따로 제출했다.
 - 입력 소리는 녹음이 아니라 코드로 합성한다. 정답 주파수를 알고 만들기 때문에 오차를 정확히 잴 수 있다.
 
 ## 폴더 구성
@@ -19,7 +19,7 @@ scripts/
   make_examples.py    들어 볼 수 있는 예시 소리 -> examples/*.wav
   detect_wav.py       WAV 파일 하나의 음 높이 찾기 (직접 녹음한 소리로 해 보기)
   analyze_recording.py 녹음 전체를 구간별로 분석 (보고서 표 12)
-results/  figures/  examples/  report/
+results/  figures/  examples/
 ```
 
 ## 실행 방법
