@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 .venv/
+# 녹음 파일은 개인정보라 커밋하지 않는다 (README 참고)
+recordings/
