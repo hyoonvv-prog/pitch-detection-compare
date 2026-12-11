@@ -18,6 +18,7 @@ scripts/
   plot.py             그래프 -> figures/*.png, 요약 -> results/summary.txt
   make_examples.py    들어 볼 수 있는 예시 소리 -> examples/*.wav
   detect_wav.py       WAV 파일 하나의 음 높이 찾기 (직접 녹음한 소리로 해 보기)
+  analyze_recording.py 녹음 전체를 구간별로 분석 (보고서 표 12)
 results/  figures/  examples/  report/
 ```
 
@@ -50,6 +51,49 @@ Ubuntu/Codespaces에서는 `sudo apt-get install -y fonts-noto-cjk` 후 다시 `
 
 직접 녹음한 소리를 넣어 보려면 16비트 WAV로 저장한 뒤
 `python scripts/detect_wav.py 파일이름.wav` (특정 시점부터 보려면 `--start 0.5`).
+
+## 실제 녹음 실험 (보고서 4.9절)
+
+합성음 결과가 실제 소리에서도 나오는지 확인하려고 소리 5개를 녹음했다
+(참가자 3명의 "아~" 목소리, 휘파람, 직접 녹음한 피아노의 라(A4)).
+
+**녹음 파일은 저장소에 없다.** 목소리는 개인정보에 해당할 수 있어 커밋하지 않고,
+교수님께 메일로 따로 제출했다 (`recordings.zip`). `.gitignore`에 `recordings/`가 들어 있어
+실수로 커밋되지 않는다. 분석 결과는 `results/recordings.csv`에 있다 (참가자 이름 대신 A, B, C).
+
+### 녹음 파일로 다시 실행하는 방법
+
+1. 메일로 받은 `recordings.zip`을 풀어서, 저장소 맨 바깥에 `recordings` 폴더로 둔다.
+
+```
+pitch-detection-compare/
+├── recordings/                         ← 여기
+│   ├── A_comfortable_ah.wav
+│   ├── B_low_ah.wav
+│   ├── C_high_ah.wav
+│   ├── piano_A4.wav
+│   └── whistle.wav
+├── scripts/
+├── src/
+└── ...
+```
+
+2. 저장소 맨 바깥에서 실행한다.
+
+```bash
+# (1) 가운데 128ms 한 구간 분석 (보고서 표 11, 그림 10)
+for f in recordings/*.wav; do python scripts/detect_wav.py "$f"; done
+
+# (2) 녹음 전체를 128ms씩(절반씩 겹치게) 잘라 구간별 분석 (보고서 표 12)
+python scripts/analyze_recording.py recordings/piano_A4.wav --true 440
+python scripts/analyze_recording.py recordings/[ABC]_*.wav recordings/whistle.wav
+```
+
+(2)에서 피아노는 건반의 정해진 음(A4 = 440Hz)이 있어 `--true 440`을 주고,
+나머지는 진짜 음을 YIN 결과 전체의 중앙값으로 잡는다.
+
+직접 녹음한 다른 소리로도 해 볼 수 있다. 휴대폰 녹음(m4a 등)은
+`ffmpeg -i 녹음.m4a -ac 1 -ar 16000 녹음.wav`로 16000Hz WAV로 바꾼 뒤 위와 같이 실행한다.
 
 ## 실험 조건
 
