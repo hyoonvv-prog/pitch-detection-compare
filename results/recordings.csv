@@ -1,0 +1,6 @@
+recording,true_hz,true_basis,center_FFT_hz,center_Autocorr_hz,center_YIN_hz,segments,FFT_rate,Autocorr_rate,YIN_rate
+piano_app_A4,440,fixed note (A4),440.8,440.9,440.8,35,0.943,1.000,1.000
+participant_B_low_ah,91.6,three methods agree,90.8,91.0,90.9,46,0.978,1.000,1.000
+participant_A_comfortable_ah,239.7,harmonic spacing (238/477/715/953Hz),953.9,238.4,238.4,51,0.020,1.000,1.000
+participant_C_high_ah,675.2,harmonic spacing,1361.1,679.4,680.7,50,0.000,0.840,1.000
+whistle,1510.0,single spectral peak (pure tone),1546.8,764.9,1550.1,54,0.889,0.000,0.889
